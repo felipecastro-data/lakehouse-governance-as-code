@@ -5,7 +5,7 @@ resources:
   dashboards:
     governance_scorecard:
       display_name: Governance scorecard (${bundle.target})
-      file_path: ../src/dashboards/governance_scorecard.lvdash.json
+      file_path: ../bundle/dashboards/governance_scorecard.lvdash.json
       warehouse_id: ${var.warehouse_id}
       dataset_catalog: ${var.catalog}
       dataset_schema: audit

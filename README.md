@@ -454,17 +454,23 @@ governance/            the policy, single source of truth
   privacy.yml          subject key and erasure register
   contracts/           ODCS v3 data contract per table
 src/gov_engine/        validate · render · apply · sync groups/tags · drift · lineage · erasure · scorecard · demo
-src/jobs/              Databricks job entrypoints
-src/audit/views.sql    audit views over system tables
-src/dashboards/        governance scorecard (AI/BI dashboard)
-src/transforms/        silver and gold SQL, one file per contract
+bundle/                files the bundle deploys
+  jobs/                Databricks job entrypoints
+  transforms/          silver and gold SQL, one file per contract
+  audit/views.sql      audit views over system tables
+  dashboards/          governance scorecard (AI/BI dashboard)
 resources/             bundle resources: schemas, jobs, dashboard
+tools/                 dev tooling: commit check, README charts, spike SQL
 docs/                  plan, architecture, ADRs, design (scalability and cost), RACI, production deltas
 .github/               CI, dev → test → prod deploy workflow, shared deploy-target action
 tests/                 spec, render, drift, lineage, erasure, scorecard, bundle-consistency tests
 ```
 
 </details>
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). History before #1 predates the PR workflow: those commits went straight to `main`.
 
 ## 🏅 Author & Certifications
 

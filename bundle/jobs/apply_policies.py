@@ -16,7 +16,7 @@ TAG_POLICY_PROPAGATION_SECONDS = 90
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--env", required=True)
-    parser.add_argument("--root", required=True, help="bundle file path containing governance/ and src/")
+    parser.add_argument("--root", required=True, help="bundle file path containing governance/, src/ and bundle/")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 

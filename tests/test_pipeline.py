@@ -52,10 +52,10 @@ def test_every_contract_table_has_a_transform_and_a_job_task(spec):
     params = " ".join(" ".join(t.get("spark_python_task", {}).get("parameters", []))
                       for t in job["resources"]["jobs"]["lakehouse_pipeline"]["tasks"])
     for t in spec.tables:
-        path = ROOT / "src" / "transforms" / t.schema / f"{t.name}.sql"
+        path = ROOT / "bundle" / "transforms" / t.schema / f"{t.name}.sql"
         assert path.exists(), f"missing transform for contract {t.contract_id}"
         assert f"INSERT OVERWRITE {{{{catalog}}}}.{t.schema}.{t.name}\n" in path.read_text()
-        assert f"/src/transforms/{t.schema}/{t.name}.sql" in params, f"no job task runs {path.name}"
+        assert f"/bundle/transforms/{t.schema}/{t.name}.sql" in params, f"no job task runs {path.name}"
 
 
 def test_pipeline_applies_governance_before_writing_data():
@@ -70,8 +70,8 @@ def test_pipeline_ends_with_drift_and_pii_propagation_checks():
     tasks = {t["task_key"]: t for t in tasks["resources"]["jobs"]["lakehouse_pipeline"]["tasks"]}
     for key, script in (("drift", "check_drift.py"), ("pii_propagation", "check_pii_propagation.py")):
         assert tasks[key]["depends_on"] == [{"task_key": "quality"}]
-        assert tasks[key]["spark_python_task"]["python_file"] == f"../src/jobs/{script}"
-        assert (ROOT / "src" / "jobs" / script).exists()
+        assert tasks[key]["spark_python_task"]["python_file"] == f"../bundle/jobs/{script}"
+        assert (ROOT / "bundle" / "jobs" / script).exists()
 
 
 def test_scorecard_runs_after_the_checks_even_when_they_fail():
@@ -81,7 +81,7 @@ def test_scorecard_runs_after_the_checks_even_when_they_fail():
     assert scorecard["depends_on"] == [{"task_key": "drift"}, {"task_key": "pii_propagation"},
                                        {"task_key": "erasure_check"}]
     assert scorecard["run_if"] == "ALL_DONE"
-    assert scorecard["spark_python_task"]["python_file"] == "../src/jobs/build_scorecard.py"
+    assert scorecard["spark_python_task"]["python_file"] == "../bundle/jobs/build_scorecard.py"
     assert "{{job.run_id}}" in scorecard["spark_python_task"]["parameters"]
 
 

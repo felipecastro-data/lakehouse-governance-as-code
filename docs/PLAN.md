@@ -130,7 +130,7 @@ See [spike-checklist.md](spike-checklist.md). Design adjusts based on the result
   - [x] Dev pipeline run 2026-10-28 as `gov-deployer`, all tasks green: `drift` 0 critical / 0 warning (full visibility as catalog owner), `pii_propagation` 26 lineage edges, 9 bronze PII columns inferred, 0 untagged PII columns.
   - [x] FR8 acceptance (2026-10-28): a manual `GRANT SELECT ON VIEW gov_dev.audit.column_lineage TO gov-analysts-amer` failed the next run's `drift` task with `[critical] grant TABLE gov_dev.audit.column_lineage: undeclared SELECT to gov-analysts-amer`; every other task passed. The grant was then revoked.
 - [x] **Phase 4 — Observability**: audit + lineage views, governance scorecard dashboard ([ADR-0009](adr/0009-audit-views-and-scorecard.md)).
-  - [x] Audit views in `audit` (`column_lineage`, `table_access`, `grant_changes`, `policy_changes`, `access_denied`): SQL in `src/audit/views.sql`, created and owned by an account admin (`make audit-views`); bodies checked against `gov_dev` system tables (2026-10-29).
+  - [x] Audit views in `audit` (`column_lineage`, `table_access`, `grant_changes`, `policy_changes`, `access_denied`): SQL in `bundle/audit/views.sql`, created and owned by an account admin (`make audit-views`); bodies checked against `gov_dev` system tables (2026-10-29).
   - [x] `gov_engine.scorecard` + pipeline task `scorecard` (`run_if: ALL_DONE`) writing `audit.scorecard`, `audit.findings`, `audit.table_inventory`.
   - [x] AI/BI dashboard `governance_scorecard` in the bundle; `gov-auditors` `CAN_READ` ("Can view"), no embedded credentials.
   - [x] Dev pipeline run 2026-10-29 with the `scorecard` task, all tasks green: 100% owned (3/3), 100% classified (24/24), 100% PII masked (9/9), 4 restricted tables (2 bronze, classified from lineage), 0 drift, 0 untagged PII.
@@ -145,7 +145,7 @@ See [spike-checklist.md](spike-checklist.md). Design adjusts based on the result
   - [x] FR12 acceptance in dev (2026-10-30): `DSR-0001` for `C000042` deleted 31 rows from 5 tables (1 + 14 bronze, 1 + 14 silver, 1 gold); verify `0 residual rows, 0 gaps`. The next pipeline run re-ingested 15 bronze rows for the subject, the `erasure` task removed them before silver, `erasure_check` passed, scorecard `erasure_requests` 1 / `erasure_residual` 0.
   - [x] `make demo`: declare → apply → enforce (as the caller) → verify and measure (from the pipeline's recorded scorecard, measured as the catalog owner).
   - [x] Deploy workflow: validates policy first, optional pipeline run, step summary; `databricks/setup-cli` pinned to v1.22.1.
-  - [x] README charts generated from the spec and the recorded scorecard (`scripts/readme_visuals.py` → `docs/images/*.svg`).
+  - [x] README charts generated from the spec and the recorded scorecard (`tools/readme_visuals.py` → `docs/images/*.svg`).
 - [x] **Prod deploy**: `deploy` workflow with `target=prod` (environment approval), `make audit-views ENV=prod` as the admin, first pipeline run.
   - [x] 2026-10-30: `deploy` run 41082539058 (`target=prod`, approved) green; `gov_prod` catalog, schemas and the three prod jobs exist.
   - [x] `make audit-views ENV=prod` as the admin.

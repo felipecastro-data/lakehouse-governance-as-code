@@ -15,22 +15,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: scripts/check_commits.sh "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+      - run: tools/check_commits.sh "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
       - name: PR title (becomes the squash commit on main)
         env:
           TITLE: ${{ github.event.pull_request.title }}
-        run: scripts/check_commits.sh --subject "$TITLE"
+        run: tools/check_commits.sh --subject "$TITLE"
 
   policy:
     name: Validate policy and test engine
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev]"
-      - run: ruff check src tests
+          activate-environment: true
+      - run: uv sync --locked --extra dev
+      - run: ruff check src bundle tests
       - run: pytest -q
       - run: python -m gov_engine validate
       - name: Render plan and access matrix

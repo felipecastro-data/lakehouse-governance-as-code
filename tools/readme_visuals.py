@@ -1,6 +1,6 @@
 """Render the README charts in docs/images/ as static SVG (light and dark via prefers-color-scheme).
 
-    PYTHONPATH=src .venv/bin/python scripts/readme_visuals.py [--env dev]
+    PYTHONPATH=src .venv/bin/python tools/readme_visuals.py [--env dev]
 
 The access matrix and classification charts come from governance/*.yml; the scorecard tiles are
 the latest run the pipeline recorded in <catalog>.audit.scorecard (read through the Databricks CLI login).

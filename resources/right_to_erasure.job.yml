@@ -15,7 +15,7 @@ resources:
         - task_key: erase
           environment_key: default
           spark_python_task:
-            python_file: ../src/jobs/erasure.py
+            python_file: ../bundle/jobs/erasure.py
             parameters: ["--env", "${bundle.target}", "--root", "${workspace.file_path}", "--run-id", "{{job.run_id}}",
                          "--request-id", "{{job.parameters.request_id}}", "--subject-id", "{{job.parameters.subject_id}}"]
 
@@ -23,7 +23,7 @@ resources:
           depends_on: [{task_key: erase}]
           environment_key: default
           spark_python_task:
-            python_file: ../src/jobs/erasure.py
+            python_file: ../bundle/jobs/erasure.py
             parameters: ["--env", "${bundle.target}", "--root", "${workspace.file_path}", "--verify"]
 
       environments:
