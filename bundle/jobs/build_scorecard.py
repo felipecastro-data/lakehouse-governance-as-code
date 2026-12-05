@@ -13,7 +13,7 @@ from pathlib import Path
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--env", required=True)
-    parser.add_argument("--root", required=True, help="bundle file path containing governance/ and src/")
+    parser.add_argument("--root", required=True, help="bundle file path containing governance/, src/ and bundle/")
     parser.add_argument("--run-id", required=True, help="the pipeline's job run id")
     args = parser.parse_args()
 

@@ -16,7 +16,7 @@ from pathlib import Path
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--env", required=True)
-    parser.add_argument("--root", required=True, help="bundle file path containing governance/ and src/")
+    parser.add_argument("--root", required=True, help="bundle file path containing governance/, src/ and bundle/")
     parser.add_argument("--run-id", default="", help="the job run id, for the erasure log")
     parser.add_argument("--request-id")
     parser.add_argument("--subject-id")

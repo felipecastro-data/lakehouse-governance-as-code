@@ -1,7 +1,7 @@
 # Day-0 Spike — Free Edition capability check
 
 Run on 2026-10-27 against a Databricks Free Edition workspace (CLI v1.22.1, Serverless Starter
-Warehouse 2X-Small). Test SQL: [`scripts/spike.sql`](../scripts/spike.sql).
+Warehouse 2X-Small). Test SQL: [`tools/spike.sql`](../tools/spike.sql).
 
 | # | Question | Result | Design impact |
 |---|---|---|---|

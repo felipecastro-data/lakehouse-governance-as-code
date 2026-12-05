@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "check_commits.sh"
+SCRIPT = Path(__file__).resolve().parents[1] / "tools" / "check_commits.sh"
 
 
 @pytest.mark.parametrize(

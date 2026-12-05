@@ -23,7 +23,7 @@ Constraints found in Phases 3 and 4:
 
 ## Decision
 
-**Audit views: SQL in the repo, created and owned by an account admin.** `src/audit/views.sql` defines
+**Audit views: SQL in the repo, created and owned by an account admin.** `bundle/audit/views.sql` defines
 these views in `<catalog>.audit`:
 
 | View | Source | Rows |
@@ -64,7 +64,7 @@ In the inventory, bronze tables are classified from lineage, using the PII types
 columns, so reads of raw restricted data still count as restricted access.
 
 **Dashboard: an AI/BI dashboard in the bundle.** `resources/governance_scorecard.dashboard.yml` deploys
-`src/dashboards/governance_scorecard.lvdash.json`, with `dataset_catalog` set to the environment's
+`bundle/dashboards/governance_scorecard.lvdash.json`, with `dataset_catalog` set to the environment's
 catalog and `dataset_schema: audit`. It has two pages:
 
 - **Scorecard**: KPIs, coverage and drift trends, and the latest findings.

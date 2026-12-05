@@ -8,7 +8,7 @@ resources:
         - task_key: apply_policies
           environment_key: default
           spark_python_task:
-            python_file: ../src/jobs/apply_policies.py
+            python_file: ../bundle/jobs/apply_policies.py
             parameters: ["--env", "${bundle.target}", "--root", "${workspace.file_path}"]
       environments:
         - environment_key: default

@@ -123,7 +123,7 @@ flowchart LR
 ```
 
 The `lakehouse_pipeline` job runs as `gov-deployer`. Contract tables exist and are tagged before the
-first row is written; transforms live in `src/transforms/<schema>/<table>.sql`.
+first row is written; transforms live in `bundle/transforms/<schema>/<table>.sql`.
 
 `bronze` (raw, engineers only) → `silver` (cleaned, conformed, masked + filtered) → `gold`
 (data products with contracts, masked + filtered). Bronze is protected by access, not masks.

@@ -58,7 +58,7 @@ def test_create_audit_views_runs_as_the_caller_and_grants_the_catalog_owner(spec
 
 
 def dashboard():
-    return json.loads((ROOT / "src" / "dashboards" / "governance_scorecard.lvdash.json").read_text())
+    return json.loads((ROOT / "bundle" / "dashboards" / "governance_scorecard.lvdash.json").read_text())
 
 
 def test_dashboard_reads_only_audit_objects():

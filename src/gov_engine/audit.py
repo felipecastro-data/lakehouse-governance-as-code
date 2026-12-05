@@ -15,7 +15,7 @@ from gov_engine.databricks_api import query_rows, run_statement
 from gov_engine.spec import Spec
 from gov_engine.tag_policies import ApiCall
 
-VIEWS_SQL = Path("src") / "audit" / "views.sql"
+VIEWS_SQL = Path("bundle") / "audit" / "views.sql"
 OWNER_SQL = "SELECT catalog_owner FROM system.information_schema.catalogs WHERE catalog_name = '{c}'"
 
 
